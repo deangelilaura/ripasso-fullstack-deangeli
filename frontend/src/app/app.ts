@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { BranoService } from './services/brano-service';
 
 @Component({
   imports: [RouterOutlet],
@@ -9,4 +10,10 @@ import { RouterOutlet } from '@angular/router';
 })
 export class App {
   protected readonly title = signal('frontend');
+  constructor() {
+    const brani$ = inject(BranoService).getBrani();
+    brani$.subscribe(d => console.log('1°', d.length));
+    brani$.subscribe(d => console.log('2°', d.length));
+  }
 }
+
