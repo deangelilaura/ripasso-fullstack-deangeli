@@ -1,9 +1,10 @@
 import { Component, signal, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { BranoService } from './services/brano-service';
+import { ListaBrani } from './pages/lista-brani/lista-brani';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [ListaBrani],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
