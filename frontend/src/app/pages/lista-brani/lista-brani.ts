@@ -7,7 +7,6 @@ import { Brano } from '../../models/brano';
 @Component({
   imports: [RouterLink, DecimalPipe],
   selector: 'app-lista-brani',
-  styleUrl: './lista-brani.css',
   templateUrl: './lista-brani.html',
 })
 export class ListaBrani implements OnInit {
