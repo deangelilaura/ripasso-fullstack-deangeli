@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { DecimalPipe } from '@angular/common';
 import { BranoService } from '../../services/brano-service';
 import { Brano } from '../../models/brano';
+import { SelezioneService } from '../../services/selezione-service';
 
 @Component({
   imports: [RouterLink, DecimalPipe],
@@ -11,6 +12,7 @@ import { Brano } from '../../models/brano';
 })
 export class ListaBrani implements OnInit {
   private service = inject(BranoService);
+  selezione = inject(SelezioneService);
   brani = signal<Brano[]>([]);
   loading = signal(true);
   errore = signal('');

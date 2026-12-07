@@ -4,5 +4,6 @@
 @if (brano(); as b) {
   <h2>{{ b.nome }}</h2>
   <p>Durata: {{ b.durata_min | number:'1.0-2' }} min ({{ b.secondi }} secondi)</p>
+  <button (click)="selezione.aggiungi(b)">Aggiungi alla selezione</button>
   <a routerLink="/">← Torna ai brani</a>
 }

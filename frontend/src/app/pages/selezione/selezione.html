@@ -1,1 +1,10 @@
-<p>selezione works!</p>
+@for (b of selezione.brani; track $index) {
+  <p>{{ b.nome }} – {{ b.durata_min | number:'1.0-2' }} min</p>
+} @empty { <p>Selezione vuota</p> }
+
+<p>Durata totale: {{ selezione.totale | number:'1.0-2' }} min</p>
+<input [(ngModel)]="utente" placeholder="Nome utente">
+<button (click)="conferma()"
+        [disabled]="selezione.brani.length === 0 || !utente">
+  Conferma playlist</button>
+<p>{{ esito() }}</p>

@@ -3,6 +3,7 @@ import { DecimalPipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { BranoService } from '../../services/brano-service';
 import { Brano } from '../../models/brano';
+import { SelezioneService } from '../../services/selezione-service';
 
 @Component({
   selector: 'app-dettaglio-brano',
@@ -12,6 +13,7 @@ import { Brano } from '../../models/brano';
 export class DettaglioBrano implements OnInit {
   private route = inject(ActivatedRoute);
   private service = inject(BranoService);
+  selezione = inject(SelezioneService);
   brano = signal<Brano | null>(null);
   errore = signal('');
 
